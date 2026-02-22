@@ -4,17 +4,17 @@ BUILD_DIR = build
 WAVE = gtkwave
 
 $(BUILD_DIR)/a.out: $(FILES)
-	mkdir $(BUILD_DIR)
+	@mkdir $(BUILD_DIR)
 	$(CC) -o $@ $^
 
 all: $(BUILD_DIR)/a.out
 
 clean:
-	rm -rf $(BUILD_DIR)
+	@rm -rf $(BUILD_DIR)
 
 run: all
-	vvp $(BUILD_DIR)/a.out
-	gtkwave $(BUILD_DIR)/wave.vcd
+	@vvp $(BUILD_DIR)/a.out
+	@gtkwave wave.vcd
 
 .PHONY: all clean run
 .DEFAULT_GOAL := all
